@@ -2,14 +2,14 @@
 
 import { useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { usePokedex } from "@/store/use-pokedex"
+import { usePokedex, GENERATIONS } from "@/store/use-pokedex"
 import { Loader } from "@/components/ui/loader"
 import { PokemonCard } from "./pokemon-card"
 import { PokemonDetails } from "./pokemon-details"
 import { Search, Menu } from "lucide-react"
 
 export function PokedexView() {
-  const { pokemons, loading, hasMore, loadInitial, loadMore, selectedPokemon, setSelectedPokemon, searchQuery } = usePokedex()
+  const { pokemons, loading, hasMore, loadInitial, loadMore, selectedPokemon, setSelectedPokemon, searchQuery, activeGeneration, setGeneration } = usePokedex()
   
   useEffect(() => {
     loadInitial()
@@ -53,7 +53,25 @@ export function PokedexView() {
       </nav>
 
       {/* Main Content - Floating Gallery */}
-      <main className="pt-32 px-6 pb-24 max-w-[1600px] mx-auto relative z-10">
+      <main className="pt-32 px-4 sm:px-6 pb-24 max-w-[1600px] mx-auto relative z-10">
+        {!selectedPokemon && (
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-8 custom-scrollbar">
+            {GENERATIONS.map(gen => (
+              <button
+                key={gen.id}
+                onClick={() => setGeneration(gen.id)}
+                className={`px-5 py-2 sm:px-6 sm:py-2.5 rounded-full whitespace-nowrap font-bold transition-all border ${
+                  activeGeneration === gen.id 
+                    ? "bg-pokedex-red border-pokedex-red text-white shadow-[0_0_15px_rgba(220,10,45,0.5)]" 
+                    : "bg-black/20 border-white/10 text-white/50 hover:bg-black/40 hover:text-white hover:border-white/20"
+                }`}
+              >
+                {gen.name}
+              </button>
+            ))}
+          </div>
+        )}
+
         <AnimatePresence mode="wait">
           {!selectedPokemon ? (
             <motion.div 
