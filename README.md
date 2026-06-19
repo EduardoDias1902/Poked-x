@@ -63,7 +63,7 @@ A **Pokédex Ultra-Premium** não é apenas mais uma lista de Pokémon. É um tr
 ## 🛠 Tecnologias
 
 A aplicação foi construída para voar alto utilizando as bibliotecas mais atuais:
-
+* 🍃 **[POkeApiSite](https://pokeapipokedex.vercel.app/)** acesse no navegador direto no Vercel.
 * ⚡ **[Next.js 15+](https://nextjs.org/)** com App Router.
 * ⚛️ **[React 19](https://react.dev/)** para renderização ultra-rápida.
 * 💅 **[Tailwind CSS v4](https://tailwindcss.com/)** permitindo um CSS limpo e manutenção simples de tokens de cores baseadas nos tipos (ex: `--pokedex-red`).
