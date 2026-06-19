@@ -41,8 +41,8 @@ export function MagneticButton({
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
       whileTap={{ scale: 0.95 }}
       className={cn(
-        "relative overflow-hidden rounded-full px-6 py-3 font-medium transition-colors duration-300",
-        variant === "primary" && "bg-white/10 text-white hover:bg-white/20 glass border border-white/20",
+        "relative overflow-hidden rounded-full px-6 py-3 font-bold transition-all duration-300",
+        variant === "primary" && "bg-pokedex-yellow text-black hover:bg-yellow-400 border border-yellow-500 shadow-[0_0_15px_rgba(255,204,0,0.4)]",
         variant === "secondary" && "bg-transparent text-white/70 hover:text-white hover:bg-white/5",
         className
       )}

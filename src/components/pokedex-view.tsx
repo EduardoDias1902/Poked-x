@@ -19,17 +19,35 @@ export function PokedexView() {
 
   return (
     <div className="min-h-screen w-full relative bg-background">
-      {/* Navbar holográfica */}
-      <nav className="fixed top-0 w-full z-40 bg-background/50 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex justify-between items-center shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-        <h1 className="text-3xl font-black bg-gradient-to-r from-white via-white/80 to-white/50 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
-          POKÉDEX
-        </h1>
-        <div className="flex gap-4">
-          <button className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all">
-            <Search className="w-5 h-5 text-white" />
+      {/* Pokédex Header */}
+      <nav className="fixed top-0 w-full z-40 bg-pokedex-red/95 backdrop-blur-xl border-b-[8px] border-black/20 px-4 sm:px-8 py-4 flex justify-between items-center shadow-[0_10px_30px_rgba(220,10,45,0.3)] rounded-b-3xl">
+        <div className="flex items-center gap-4 sm:gap-6">
+          {/* Main Blue Lens */}
+          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.5)] border-4 border-pokedex-red">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-pokedex-blue border-[3px] border-black/20 shadow-[inset_-4px_-4px_10px_rgba(0,0,0,0.4)] relative">
+              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white/80 absolute top-2 left-2 blur-[1px]"></div>
+            </div>
+          </div>
+          
+          {/* Small Status Lights & Title */}
+          <div className="flex flex-col gap-1 sm:gap-2 mb-2 sm:mb-4">
+            <div className="flex gap-2">
+              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-pokedex-red border border-black/30 shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.3),_0_0_5px_rgba(220,10,45,0.8)]"></div>
+              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-pokedex-yellow border border-black/30 shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.3),_0_0_5px_rgba(255,204,0,0.8)]"></div>
+              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-pokedex-green border border-black/30 shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.3),_0_0_5px_rgba(77,173,91,0.8)]"></div>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-white/90 tracking-widest drop-shadow-md">
+              POKÉDEX
+            </h1>
+          </div>
+        </div>
+
+        <div className="flex gap-3 sm:gap-4">
+          <button className="p-3 rounded-full bg-black/20 border border-white/10 hover:bg-black/30 text-white transition-all shadow-inner">
+            <Search className="w-5 h-5" />
           </button>
-          <button className="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all">
-            <Menu className="w-5 h-5 text-white" />
+          <button className="p-3 rounded-full bg-black/20 border border-white/10 hover:bg-black/30 text-white transition-all shadow-inner">
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </nav>
@@ -64,7 +82,7 @@ export function PokedexView() {
                 <div className="col-span-full flex justify-center py-16">
                   <button 
                     onClick={() => loadMore()}
-                    className="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-bold tracking-widest uppercase hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all"
+                    className="px-8 py-4 rounded-full bg-pokedex-blue/20 border border-pokedex-blue/50 text-pokedex-blue font-bold tracking-widest uppercase hover:bg-pokedex-blue/30 hover:shadow-[0_0_20px_rgba(40,170,253,0.3)] transition-all"
                   >
                     Load More
                   </button>
@@ -78,8 +96,8 @@ export function PokedexView() {
       </main>
       
       {/* Background Glows */}
-      <div className="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#FF4D4D]/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-[#00E5FF]/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-pokedex-red/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-pokedex-blue/10 rounded-full blur-[150px] pointer-events-none" />
     </div>
   )
 }

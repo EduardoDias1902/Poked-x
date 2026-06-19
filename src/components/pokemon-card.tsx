@@ -41,7 +41,7 @@ export function PokemonCard({ pokemon, onClick, index }: { pokemon: PokemonDetai
         transformStyle: "preserve-3d"
       }}
     >
-      <GlassCard className="relative overflow-hidden group h-[340px] flex flex-col items-center justify-end pb-8 pt-6 px-6 border border-white/10 hover:border-white/30 transition-colors">
+      <GlassCard className="relative overflow-hidden group h-[340px] flex flex-col items-center justify-end pb-8 pt-6 px-6 border border-white/10 hover:border-pokedex-red/50 hover:shadow-[0_0_30px_rgba(220,10,45,0.2)] transition-all duration-300">
         <motion.div 
           layoutId={`pokemon-bg-${pokemon.id}`}
           className="absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-40"

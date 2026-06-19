@@ -32,9 +32,9 @@ export function PokemonDetails({ pokemon, onClose }: { pokemon: PokemonDetail, o
       
       <motion.div
         layoutId={`pokemon-card-${pokemon.id}`}
-        className="w-full max-w-5xl relative z-10 h-[90vh] sm:h-[700px] flex flex-col sm:flex-row overflow-hidden rounded-[2rem] shadow-2xl"
+        className="w-full max-w-5xl relative z-10 h-[90vh] sm:h-[700px] flex flex-col sm:flex-row overflow-hidden rounded-[2rem] shadow-[0_0_50px_rgba(220,10,45,0.2)]"
       >
-        <GlassCard className="w-full h-full p-0 flex flex-col sm:flex-row border-white/10 bg-black/40">
+        <GlassCard className="w-full h-full p-0 flex flex-col sm:flex-row border-4 border-pokedex-red/40 bg-black/80">
           {/* Left Side: Image and Basic Info */}
           <motion.div 
             layoutId={`pokemon-bg-${pokemon.id}`}
@@ -125,10 +125,10 @@ export function PokemonDetails({ pokemon, onClose }: { pokemon: PokemonDetail, o
                         <div className="flex-1 h-3 bg-white/10 rounded-full overflow-hidden">
                           <motion.div 
                             initial={{ width: 0 }}
-                            animate={{ width: `${Math.min(100, (s.base_stat / 255) * 100)}%` }}
+                            animate={{ width: `${Math.min(100, s.base_stat)}%` }}
                             transition={{ duration: 1, delay: 0.2, type: "spring" }}
                             className="h-full rounded-full"
-                            style={{ backgroundColor: `var(--color-type-${primaryType})`, boxShadow: `0 0 10px var(--color-type-${primaryType})` }}
+                            style={{ backgroundColor: 'var(--pokedex-green)', boxShadow: '0 0 10px var(--pokedex-green)' }}
                           />
                         </div>
                       </div>
